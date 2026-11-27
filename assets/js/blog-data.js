@@ -1,5 +1,31 @@
 const blogPosts = [
     {
+        id: "condominio-atrasado",
+        category: "Direito Imobiliário",
+        title: "Condomínio atrasado: o que acontece, o que o condomínio pode fazer e quando o imóvel vai a leilão",
+        excerpt: "Atrasou o condomínio? Veja como funciona a cobrança, quando o imóvel pode ir a leilão, o que o condomínio não pode fazer e como negociar.",
+        date: "2026-11-27",
+        dateDisplay: "27 Nov, 2026",
+        readTime: "12 min leitura",
+        url: "condominio-atrasado/",
+        iconClass: "a-card-banner-direito-imobiliario",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+    },
+
+    {
+        id: "airbnb-condominio-aluguel-temporada",
+        category: "Direito Imobiliário",
+        title: "Airbnb em condomínio: o condomínio pode proibir o aluguel por temporada?",
+        excerpt: "Veja o que o STJ decidiu em 2026 sobre Airbnb em condomínio, o que ainda depende do Tema 1.443 e como saber se no seu prédio é permitido.",
+        date: "2026-11-27",
+        dateDisplay: "27 Nov, 2026",
+        readTime: "12 min leitura",
+        url: "airbnb-condominio-aluguel-temporada/",
+        iconClass: "a-card-banner-direito-imobiliario",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+    },
+
+    {
         id: "revisao-emprestimo-pessoal",
         category: "Direito Bancário",
         title: "Revisão de empréstimo pessoal: como saber se os juros do seu contrato podem ser discutidos",

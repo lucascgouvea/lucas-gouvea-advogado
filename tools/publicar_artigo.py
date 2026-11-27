@@ -100,7 +100,7 @@ def gerar(caminho, data_pub):
 
 {md_para_html(corpo)}
 
-<author-block></author-block>
+<author-block{' area="imobiliario"' if categoria == 'Direito Imobiliário' else ''}></author-block>
 
 <div class="article-cta" style="background-color: var(--bg-light); padding: 40px; border-radius: 8px; border-left: 6px solid #D6AF67; margin-top: 50px; margin-bottom: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
     <h2 style="margin-top: 0; font-size: 1.8rem; border-bottom: none; padding-bottom: 0;">{cta_titulo}</h2>
