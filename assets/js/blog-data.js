@@ -1,5 +1,31 @@
 const blogPosts = [
     {
+        id: "whatsapp-banido",
+        category: "Direito Cível",
+        title: "Meu número do WhatsApp foi banido: o que fazer e quando dá para pedir a reativação na Justiça",
+        excerpt: "Seu número foi banido do WhatsApp? Veja como pedir a análise, o que a plataforma precisa provar e quando cabe ação para reativar a conta e pedir indenização.",
+        date: "2026-12-04",
+        dateDisplay: "4 Dez, 2026",
+        readTime: "10 min leitura",
+        url: "whatsapp-banido/",
+        iconClass: "a-card-banner-direito-civel",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>'
+    },
+
+    {
+        id: "conta-instagram-facebook-desativada",
+        category: "Direito Cível",
+        title: "Conta do Instagram ou do Facebook desativada: como contestar e quando dá para pedir o perfil de volta na Justiça",
+        excerpt: "Teve a conta do Instagram ou do Facebook suspensa ou desativada? Veja como contestar, o que a Meta precisa provar e quando pedir o perfil de volta na Justiça.",
+        date: "2026-12-04",
+        dateDisplay: "4 Dez, 2026",
+        readTime: "9 min leitura",
+        url: "conta-instagram-facebook-desativada/",
+        iconClass: "a-card-banner-direito-civel",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>'
+    },
+
+    {
         id: "condominio-atrasado",
         category: "Direito Imobiliário",
         title: "Condomínio atrasado: o que acontece, o que o condomínio pode fazer e quando o imóvel vai a leilão",
