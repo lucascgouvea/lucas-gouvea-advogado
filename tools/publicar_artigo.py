@@ -66,6 +66,7 @@ def md_para_html(md):
 
 def escolher_icone(slug):
     if re.search(r'whatsapp|instagram|facebook|rede-social', slug): return 'celular'
+    if re.search(r'pensao|alimentos|prisao', slug): return 'balanca'
     if re.search(r'plano-de-saude', slug): return 'saude'
     if re.search(r'black-friday|compra|consumidor', slug): return 'sacola'
     if re.search(r'divorcio|uniao-estavel|inventario', slug): return 'documento'

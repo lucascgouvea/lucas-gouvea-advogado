@@ -1,5 +1,18 @@
 const blogPosts = [
     {
+        id: "prisao-pensao-alimenticia",
+        category: "Direito Cível",
+        title: "Prisão por dívida de pensão alimentícia: quando ela pode acontecer, o que pode ser alegado e quais são as alternativas",
+        excerpt: "Quantos meses de atraso permitem a prisão por pensão alimentícia, o que o devedor pode alegar, como a prisão termina e quais caminhos existem além dela.",
+        date: "2026-12-10",
+        dateDisplay: "10 Dez, 2026",
+        readTime: "11 min leitura",
+        url: "prisao-pensao-alimenticia/",
+        iconClass: "a-card-banner-direito-civel",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>'
+    },
+
+    {
         id: "whatsapp-banido",
         category: "Direito Cível",
         title: "Meu número do WhatsApp foi banido: o que fazer e quando dá para pedir a reativação na Justiça",
