@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/divorcio-uniao-estavel-sao-carlos", "destination": "/direito-de-familia-sao-carlos/", "permanent": true },
+    { "source": "/divorcio-uniao-estavel-sao-carlos/", "destination": "/direito-de-familia-sao-carlos/", "permanent": true },
+    { "source": "/divorcio-uniao-estavel-sao-carlos/index.html", "destination": "/direito-de-familia-sao-carlos/", "permanent": true }
+  ]
+}

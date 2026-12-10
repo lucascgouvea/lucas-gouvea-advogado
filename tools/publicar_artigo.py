@@ -30,7 +30,7 @@ ICONES = {
     'sacola': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
     'balanca': '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
 }
-CLASSE_CATEGORIA = {'Direito Bancário': 'a-card-banner-direito-bancario', 'Direito Imobiliário': 'a-card-banner-direito-imobiliario', 'Direito Cível': 'a-card-banner-direito-civel'}
+CLASSE_CATEGORIA = {'Direito Bancário': 'a-card-banner-direito-bancario', 'Direito Imobiliário': 'a-card-banner-direito-imobiliario', 'Direito Cível': 'a-card-banner-direito-civel', 'Direito de Família': 'a-card-banner-direito-familia'}
 
 
 def ler_md(caminho):

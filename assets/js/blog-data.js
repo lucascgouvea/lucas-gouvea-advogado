@@ -1,14 +1,14 @@
 const blogPosts = [
     {
         id: "prisao-pensao-alimenticia",
-        category: "Direito Cível",
+        category: "Direito de Família",
         title: "Prisão por dívida de pensão alimentícia: quando ela pode acontecer, o que pode ser alegado e quais são as alternativas",
         excerpt: "Quantos meses de atraso permitem a prisão por pensão alimentícia, o que o devedor pode alegar, como a prisão termina e quais caminhos existem além dela.",
         date: "2026-12-10",
         dateDisplay: "10 Dez, 2026",
         readTime: "11 min leitura",
         url: "prisao-pensao-alimenticia/",
-        iconClass: "a-card-banner-direito-civel",
+        iconClass: "a-card-banner-direito-familia",
         svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>'
     },
 
@@ -131,14 +131,14 @@ const blogPosts = [
 
     {
         id: "divorcio-em-cartorio",
-        category: "Direito Cível",
+        category: "Direito de Família",
         title: "Divórcio em cartório: passo a passo, documentos e custos",
         excerpt: "O divórcio em cartório é feito por escritura, sem processo, quando há acordo. Veja quem pode fazer, os documentos, as etapas e os custos.",
         date: "2026-11-10",
         dateDisplay: "10 Nov, 2026",
         readTime: "7 min leitura",
         url: "divorcio-em-cartorio/",
-        iconClass: "a-card-banner-direito-civel",
+        iconClass: "a-card-banner-direito-familia",
         svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
     },
 
@@ -527,14 +527,14 @@ const blogPosts = [
     },
     {
         id: "erro-medico",
-        category: "Direito Médico",
+        category: "Direito Cível",
         title: "Erro médico: como agir e quais são os direitos do paciente?",
         excerpt: "O erro médico pode causar danos irreparáveis. Entenda como comprovar negligência ou imperícia e quais as formas de reparação civil e indenizatória disponíveis.",
         date: "2026-06-29",
         dateDisplay: "29 Jun, 2026",
         readTime: "5 min leitura",
         url: "erro-medico-direitos-paciente/",
-        iconClass: "a-card-banner-direito-medico",
+        iconClass: "a-card-banner-direito-civel",
         svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
     },
     {
