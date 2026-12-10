@@ -464,6 +464,75 @@ document.addEventListener('click', (e) => {
         } catch (e) { return null; }
     }
 
+    /* Garante pelo menos 3 chamadas por artigo (caixa final incluída).
+       Conta as que o artigo já tem (.article-cta-inline e .article-cta) e
+       espalha as que faltam entre os títulos, longe das existentes. */
+    var GENERICAS = [
+        ['<strong>Está passando por essa situação?</strong> O escritório pode analisar os documentos do seu caso.', ' Gostaria de uma orientação.'],
+        ['<strong>Quer saber o que se aplica ao seu caso?</strong> Conte a sua situação pelo WhatsApp e envie os documentos para análise.', ' Gostaria de enviar a minha situação para análise.'],
+        ['<strong>Ficou com alguma dúvida sobre o seu caso?</strong> Fale com o escritório pelo WhatsApp.', ' Tenho uma dúvida sobre o meu caso.']
+    ];
+    var MINIMO_CHAMADAS = 3;
+
+    function chamadasNoArtigo(corpo, abertura) {
+        var existentes = Array.prototype.slice.call(document.querySelectorAll('.article-cta, .article-cta-inline'));
+        var faltam = MINIMO_CHAMADAS - existentes.length;
+        if (faltam <= 0) return;
+
+        function utilizavel(el) {
+            return el.closest('.article-body') === corpo && !el.closest('.article-cta, .article-cta-inline, author-block, blockquote, li, table');
+        }
+        function antes(a, b) { return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); }
+
+        /* tenta encaixar entre os H2; se não houver espaço, usa H2 e H3; por último, parágrafos */
+        var niveis = ['h2', 'h2, h3', 'p'];
+        for (var n = 0; n < niveis.length; n++) {
+            var marcos = Array.prototype.filter.call(corpo.querySelectorAll(niveis[n]), utilizavel);
+            var total = marcos.length;
+            if (total < 2) continue;
+            /* posição de cada chamada existente = quantos marcos vêm antes dela */
+            var ocupadas = [0, total];
+            existentes.forEach(function (c) {
+                var p = 0;
+                while (p < total && antes(marcos[p], c)) p++;
+                ocupadas.push(p);
+            });
+            var escolhidas = distribuir(ocupadas, total, faltam);
+            if (!escolhidas) continue;
+            escolhidas.forEach(function (pos, i) {
+                var g = GENERICAS[i % GENERICAS.length];
+                var box = document.createElement('aside');
+                box.className = 'article-cta-inline';
+                box.innerHTML = '<p>' + g[0] + '</p>' +
+                    '<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="' + linkWhats(abertura + g[1]) + '">Falar pelo WhatsApp</a>';
+                marcos[pos].parentNode.insertBefore(box, marcos[pos]);
+            });
+            return;
+        }
+    }
+
+    /* reparte as chamadas que faltam pelos maiores intervalos sem chamada;
+       devolve as posições (antes de qual marco) ou null se não couberem */
+    function distribuir(ocupadas, total, faltam) {
+        var pontos = ocupadas.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+        var vaos = [];
+        for (var i = 1; i < pontos.length; i++) vaos.push({ ini: pontos[i - 1], tam: pontos[i] - pontos[i - 1], qtd: 0 });
+        for (var k = 0; k < faltam; k++) {
+            var melhor = null;
+            vaos.forEach(function (v) {
+                if (v.tam - 1 <= v.qtd) return;            /* não cabe mais nenhuma sem encostar */
+                if (!melhor || v.tam / (v.qtd + 1) > melhor.tam / (melhor.qtd + 1)) melhor = v;
+            });
+            if (!melhor) return null;
+            melhor.qtd++;
+        }
+        var res = [];
+        vaos.forEach(function (v) {
+            for (var j = 1; j <= v.qtd; j++) res.push(v.ini + Math.round(v.tam * j / (v.qtd + 1)));
+        });
+        return res.sort(function (a, b) { return a - b; });
+    }
+
     function montar() {
         var h1 = document.querySelector('h1.article-title');
         var artigo = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -471,19 +540,10 @@ document.addEventListener('click', (e) => {
             ? 'Olá, estou lendo o artigo "' + artigo + '" no site.'
             : 'Olá, vim pelo site lgouvea.com.';
 
-        /* chamada no meio dos artigos */
+        /* chamadas ao longo dos artigos: todo artigo fica com pelo menos 3 (as do
+           próprio texto, escritas no artigo, mais as genéricas que faltarem) */
         var corpo = document.querySelector('.article-body');
-        if (corpo && !corpo.querySelector('.article-cta-inline')) {
-            var h2s = Array.prototype.filter.call(corpo.querySelectorAll('h2'), function (h) { return !h.closest('.article-cta'); });
-            if (h2s.length >= 4) {
-                var alvo = h2s[Math.ceil(h2s.length / 2)];
-                var box = document.createElement('aside');
-                box.className = 'article-cta-inline';
-                box.innerHTML = '<p><strong>Está passando por essa situação?</strong> O escritório pode analisar os documentos do seu caso.</p>' +
-                    '<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="' + linkWhats(abertura + ' Gostaria de uma orientação.') + '">Falar pelo WhatsApp</a>';
-                alvo.parentNode.insertBefore(box, alvo);
-            }
-        }
+        if (corpo && artigo) chamadasNoArtigo(corpo, abertura);
 
         if (document.querySelector('.wa-chat')) return;
 

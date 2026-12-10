@@ -8,6 +8,11 @@ O script cria blog/<slug>/index.html (a partir do modelo blog/o-que-e-rcc-inss/)
 inclui o artigo em assets/js/blog-data.js e no sitemap.xml e, ao final, regenera a
 lista estática do blog (tools/prerender_blog.py). As seções "Alterações em outras
 páginas", "Imagem sugerida" e "Notas" do .md não são publicadas.
+
+Chamadas no meio do texto (regra: pelo menos 3 por artigo, contando a final): uma linha
+    [CTA] **Recebeu uma intimação?** O prazo é curto. | Mensagem: Olá, li o artigo ...
+vira uma caixa com botão de WhatsApp naquele ponto. Sem "| Mensagem:", usa a mensagem
+padrão do artigo. Se o artigo tiver menos de 2, o script.js completa com chamadas genéricas.
 """
 import datetime, json, os, re, subprocess, sys, urllib.parse
 import markdown
@@ -64,6 +69,30 @@ def md_para_html(md):
     return re.sub(r'\n(?=<(?:h2|h3|p|ul|ol|div class="table))', '\n\n', html)
 
 
+def chamadas_inline(corpo, h1):
+    """Linhas "[CTA] **Pergunta?** Texto. | Mensagem: texto do WhatsApp" viram caixas
+    de chamada no meio do artigo. Devolve o corpo com marcadores e a função que os troca."""
+    caixas = []
+
+    def marca(m):
+        texto, _, msg = m.group(1).partition('| Mensagem:')
+        msg = msg.strip() or f'Olá, li o artigo "{h1}" no site e gostaria de uma orientação.'
+        assert '—' not in texto + msg, 'a chamada contém travessão'
+        miolo = markdown.markdown(texto.strip())
+        miolo = re.sub(r'^<p>|</p>$', '', miolo.strip())
+        href = 'https://wa.me/5516936180178?text=' + urllib.parse.quote(msg, safe='')
+        caixas.append(f'<aside class="article-cta-inline">\n<p>{miolo}</p>\n'
+                      f'<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="{href}">Falar pelo WhatsApp</a>\n</aside>')
+        return f'\nCHAMADAINLINE{len(caixas) - 1}\n'
+    corpo = re.sub(r'^\[CTA\]\s*(.+)$', marca, corpo, flags=re.M)
+
+    def troca(html):
+        for i, caixa in enumerate(caixas):
+            html = html.replace(f'<p>CHAMADAINLINE{i}</p>', caixa)
+        return html
+    return corpo, troca, len(caixas)
+
+
 def escolher_icone(slug):
     if re.search(r'whatsapp|instagram|facebook|rede-social', slug): return 'celular'
     if re.search(r'pensao|alimentos|prisao', slug): return 'balanca'
@@ -95,13 +124,16 @@ def gerar(caminho, data_pub):
     partes = re.split(r'\n## (Precisa de ajuda[^\n]*)\n', corpo)
     assert len(partes) == 3, 'seção final "Precisa de ajuda" não encontrada'
     corpo, cta_titulo, cta_texto = partes[0].strip(), partes[1].strip(), partes[2].strip()
+    corpo, trocar_chamadas, n_chamadas = chamadas_inline(corpo, h1)
+    if n_chamadas < 2:
+        print(f'  aviso: {slug} tem {n_chamadas} chamada(s) [CTA] no texto; o site completa com chamadas genéricas até 3 no total')
     cta_html = md_para_html(cta_texto).replace(ESTILO_LINK, 'style="color: var(--color-primary); font-weight: 600; text-decoration: underline;"')
     cta_html = cta_html.replace('<p>', '<p style="margin-bottom: 20px;">', 1)
     mensagem = urllib.parse.quote(f'Olá, li o artigo "{h1}" no site e gostaria de uma orientação.', safe='')
 
     corpo_html = f'''<div class="article-body">
 
-{md_para_html(corpo)}
+{trocar_chamadas(md_para_html(corpo))}
 
 <author-block{' area="imobiliario"' if categoria == 'Direito Imobiliário' else ''}></author-block>
 
