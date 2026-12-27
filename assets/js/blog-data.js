@@ -1,5 +1,44 @@
 const blogPosts = [
     {
+        id: "conta-bloqueada-pela-justica",
+        category: "Direito Cível",
+        title: "Conta bloqueada pela Justiça: quais valores são protegidos e como pedir a liberação",
+        excerpt: "Salário, poupança e reserva podem ser protegidos do bloqueio judicial. Veja os limites, as exceções, o prazo de 5 dias úteis e o que provar.",
+        date: "2026-12-26",
+        dateDisplay: "26 Dez, 2026",
+        readTime: "14 min leitura",
+        url: "conta-bloqueada-pela-justica/",
+        iconClass: "a-card-banner-direito-civel",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="16" x2="6.01" y2="16"/></svg>'
+    },
+
+    {
+        id: "recebi-citacao-cobranca-execucao",
+        category: "Direito Cível",
+        title: "Recebi uma citação de cobrança ou execução: e agora?",
+        excerpt: "Recebeu citação por dívida? Veja como conferir se é verdadeira, identificar o tipo de processo, saber quando o prazo começa e quais são as opções.",
+        date: "2026-12-26",
+        dateDisplay: "26 Dez, 2026",
+        readTime: "14 min leitura",
+        url: "recebi-citacao-cobranca-execucao/",
+        iconClass: "a-card-banner-direito-civel",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>'
+    },
+
+    {
+        id: "bateram-no-meu-carro-nao-quer-pagar",
+        category: "Direito Cível",
+        title: "Bateram no meu carro e o outro motorista não quer pagar: o que fazer?",
+        excerpt: "Bateram no seu carro e o outro motorista não quer pagar? Veja quais provas reunir, de quem cobrar, o que pedir e quando usar o Juizado Especial.",
+        date: "2026-12-26",
+        dateDisplay: "26 Dez, 2026",
+        readTime: "14 min leitura",
+        url: "bateram-no-meu-carro-nao-quer-pagar/",
+        iconClass: "a-card-banner-direito-civel",
+        svgIcon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>'
+    },
+
+    {
         id: "prisao-pensao-alimenticia",
         category: "Direito de Família",
         title: "Prisão por dívida de pensão alimentícia: quando ela pode acontecer, o que pode ser alegado e quais são as alternativas",
